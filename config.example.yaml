@@ -1,0 +1,29 @@
+# IBKR connection settings
+ibkr:
+  host: 127.0.0.1
+  # 7497 = TWS paper, 7496 = TWS live, 4002 = IB Gateway paper, 4001 = IB Gateway live
+  port: 7497
+  client_id: 17
+  # Seconds to wait between bar-data requests (pacing). 10s keeps us well under
+  # the 60-requests-per-10-min limit (BID_ASK counts as 2). Increase if you see
+  # "pacing violation" warnings in the log.
+  request_spacing_sec: 11
+  # Connection timeout (s)
+  connect_timeout_sec: 30
+
+# Output directory (created next to this script if relative)
+output_dir: stock_data
+
+# What contract details to use (US equities defaults)
+contract:
+  sec_type: STK
+  exchange: SMART
+  primary_exchange: NASDAQ   # used as a tie-breaker; AAPL/MSFT etc.
+  currency: USD
+
+# Default request behavior
+defaults:
+  # Use Regular Trading Hours only (06:30-13:00 PST)
+  use_rth: true
+  # Min rows to consider a daily file "valid" (matches platform spec)
+  min_valid_rows: 1000

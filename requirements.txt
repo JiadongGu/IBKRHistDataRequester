@@ -1,0 +1,5 @@
+ib_insync>=0.9.86
+pandas>=2.0
+pytz>=2023.3
+pandas_market_calendars>=4.3
+PyYAML>=6.0
